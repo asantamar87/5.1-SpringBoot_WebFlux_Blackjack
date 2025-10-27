@@ -1,0 +1,26 @@
+# application.yml
+spring:
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI}
+  r2dbc:
+    url: ${SPRING_R2DBC_URL}
+  sql:
+    init:
+      mode: always
+      # AÑADIR ESTA LÍNEA PARA FORZAR LA RUTA
+      schema-locations: classpath:schema.sql
+server:
+  port: 8080
+  forward-headers-strategy: native
+
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    # Esta es la configuración clave. Le da la URL absoluta.
+    urls:
+      - name: Blackjack API (Docker)
+        url: http://localhost:8080/api-docs
