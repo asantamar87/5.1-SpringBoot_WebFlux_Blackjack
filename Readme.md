@@ -1,117 +1,204 @@
-# ♠️ Reactive BlackJack API (Spring Boot)
+# 🃏 Reactive BlackJack API
 
-This project is a reactive REST API developed with **Java** and **Spring WebFlux** to manage a Blackjack game. The application is designed to be robust, scalable, and non-blocking, handling information across two different databases: **MongoDB** (for game data) and **MySQL** (for player management and rankings).
-
-The project includes full documentation with Swagger, global exception handling, unit tests, and is configured for deployment with Docker and Render.
+> A fully **Reactive REST API** for a BlackJack game built with **Spring WebFlux**, **MongoDB**, and **MySQL** — designed for scalability, clean architecture, and cloud deployment.
 
 ---
 
-## 🛠️ Core Technologies
+## 🚀 Overview
 
-* **Framework:** Spring Boot 3
-* **Reactive Programming:** Spring WebFlux (Project Reactor)
-* **Databases:**
-    * Spring Data Reactive MongoDB
-    * Spring Data JPA (connected to MySQL)
-* **Documentation:** Springdoc OpenAPI (Swagger)
-* **Testing:** JUnit 5, Mockito & WebTestClient
-* **Containers:** Docker
-* **Deployment:** Render & GitHub Actions
+This project implements a **reactive BlackJack API** that handles game logic, players, and sessions.  
+It uses **Spring Boot 3+**, **WebFlux**, and **dual persistence** (MongoDB + MySQL), allowing both reactive data flow and relational consistency.
+
+💡 **Goal:** Build a robust, scalable, and modern API applying reactive programming, best practices, testing, and CI/CD deployment.
 
 ---
 
-## 🃏 Features
+## 🧰 Technologies
 
-* **100% Reactive API:** All business logic, controllers, and repositories (MongoDB) use reactive streams (`Mono` and `Flux`).
-* **Dual DB Management:** Configured to connect and use both MongoDB and MySQL simultaneously.
-* **Global Exception Handling:** A centralized `GlobalExceptionHandler` manages all application errors.
-* **Unit Tests:** Test coverage for services and controllers.
-* **Interactive Documentation:** Endpoints are documented and testable via Swagger UI.
-* **Dockerized:** Ready to be built and run as a Docker container.
-
----
-
-## 🚀 Local Installation and Execution
-
-To run the application locally, you will need Java (17+ recommended) and running instances of MongoDB and MySQL.
-
-1.  **Clone the repository:**
-    ```bash
-    git clone [https://github.com/your-username/blackjack-api.git](https://github.com/your-username/blackjack-api.git)
-    cd blackjack-api
-    ```
-
-2.  **Configure Databases:**
-    * Ensure your MySQL and MongoDB servers are active.
-    * Copy or rename `application.properties.example` to `application.properties` (or your corresponding `yml` profile).
-    * Modify the `application.properties` file with your connection credentials:
-
-    ```properties
-    # MySQL
-    spring.datasource.url=jdbc:mysql://localhost:3306/blackjack_db
-    spring.datasource.username=root
-    spring.datasource.password=secret
-    spring.jpa.hibernate.ddl-auto=update
-
-    # MongoDB
-    spring.data.mongodb.uri=mongodb://localhost:27017/blackjack_reactive_db
-    ```
-
-3.  **Run the application (with Maven):**
-    ```bash
-    ./mvnw spring-boot:run
-    ```
-
-4.  Once started, the application will be available at `http://localhost:8080`.
+| Category | Stack |
+|-----------|--------|
+| **Framework** | Spring Boot 3+, Spring WebFlux |
+| **Reactive Module** | Project Reactor |
+| **Databases** | MongoDB (Reactive) & MySQL (Relational) |
+| **Data Access** | Spring Data Reactive MongoDB & Spring Data JPA |
+| **Testing** | JUnit 5, Mockito, WebTestClient |
+| **Documentation** | Springdoc OpenAPI (Swagger UI) |
+| **Containers** | Docker |
+| **Deployment** | Render + GitHub Actions |
 
 ---
 
-## 📖 API Documentation (Endpoints)
+## ✨ Key Features
 
-The complete and interactive API documentation (Swagger) is available at:
+✅ **Reactive Endpoints** with `Mono` and `Flux`  
+✅ **Dual Persistence Layer** — MongoDB for live games, MySQL for players and history  
+✅ **Centralized Error Handling** (`@ControllerAdvice`)  
+✅ **Swagger UI** for interactive API exploration  
+✅ **Unit Tests** with JUnit 5 & Mockito  
+✅ **Dockerized** for easy containerization  
+✅ **CI/CD** ready with **GitHub Actions + Render**
 
-* **Swagger UI:** `http://localhost:8080/swagger-ui.html`
+---
 
-### Endpoint Summary
+## 💻 Getting Started (Local Setup)
 
-#### 🎲 Games (Game)
+### 1️⃣ Clone the repository
+```bash
+git clone https://github.com/your-username/blackjack-reactive.git
+cd blackjack-reactive
+```
 
-* **`POST /game/new`**: Creates a new game.
-    * **Body:** `{ "playerName": "String" }`
-    * **Response:** `201 Created` with the game information.
+### 2️⃣ Configure databases
+- Make sure **MongoDB** and **MySQL** are running.
+- Create required schemas/tables.
+- Update your connection settings in:
+  ```
+  src/main/resources/application.properties
+  ```
+  or `.yml` file:
+  ```yaml
+  spring.data.mongodb.uri=mongodb://localhost:27017/blackjack
+  spring.datasource.url=jdbc:mysql://localhost:3306/blackjack
+  spring.datasource.username=root
+  spring.datasource.password=secret
+  ```
 
-* **`GET /game/{id}`**: Gets the details of a specific game.
-    * **Path Parameter:** `id` (Game ID).
-    * **Response:** `200 OK` with details.
+### 3️⃣ Build & Run
+```bash
+mvn clean install
+mvn spring-boot:run
+```
 
-* **`POST /game/{id}/play`**: Makes a move (hit, stand).
-    * **Path Parameter:** `id` (Game ID).
-    * **Body:** `{ "action": "HIT" }` (or `STAND`, etc., based on business logic).
-    * **Response:** `200 OK` with the updated game state.
-
-* **`DELETE /game/{id}/delete`**: Deletes a game.
-    * **Path Parameter:** `id` (Game ID).
-    * **Response:** `204 No Content`.
-
-#### 🏆 Players & Ranking
-
-* **`GET /ranking`**: Gets the ranking of all players.
-    * **Response:** `200 OK` with the list of players and scores.
-
-* **`PUT /player/{playerId}`**: Changes a player's name.
-    * **Path Parameter:** `playerId` (Player ID).
-    * **Body:** `{ "name": "String" }` (The new name).
-    * **Response:** `200 OK` with the updated information.
+### 4️⃣ Access the API
+```
+http://localhost:8080
+```
 
 ---
 
 ## 🧪 Testing
 
-The project uses JUnit 5 and Mockito for unit testing. To run the tests:
+To run all unit and integration tests:
 
 ```bash
-# With Maven
-./mvnw test
+mvn test
+```
 
-# With Gradle
-./gradlew test
+Uses:
+- **JUnit 5**
+- **Mockito**
+- **WebTestClient** for reactive endpoint testing.
+
+---
+
+## 📚 API Documentation (Swagger)
+
+Once running, open in your browser:
+👉 [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+
+### 📄 Main Endpoints
+
+#### 🎮 Game
+| Method | Endpoint | Description |
+|--------|-----------|-------------|
+| `POST` | `/game/new` | Create a new game |
+| `GET` | `/game/{id}` | Get game details |
+| `POST` | `/game/{id}/play` | Make a move (`HIT`, `STAND`) |
+| `DELETE` | `/game/{id}/delete` | Delete a game |
+
+#### 🏆 Players & Ranking
+| Method | Endpoint | Description |
+|--------|-----------|-------------|
+| `GET` | `/ranking` | Get all player rankings |
+| `PUT` | `/player/{playerId}` | Update player name |
+
+---
+
+## 🐳 Docker (Level 2)
+
+### Build Docker image
+```bash
+docker build -t yourusername/blackjack-api:latest .
+```
+
+### Run container
+```bash
+docker run -p 8080:8080   -e SPRING_DATA_MONGODB_URI=mongodb://host.docker.internal:27017/blackjack   -e SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/blackjack   -e SPRING_DATASOURCE_USERNAME=root   -e SPRING_DATASOURCE_PASSWORD=secret   --name blackjack-app   yourusername/blackjack-api:latest
+```
+
+### Push to Docker Hub
+```bash
+docker login
+docker push yourusername/blackjack-api:latest
+```
+
+---
+
+## ☁️ Deployment (Level 3)
+
+### Option 1 — Manual Render Deployment
+1. Go to [Render Dashboard](https://render.com).
+2. Create **New Web Service** → **Deploy existing image from registry**.
+3. Set image:
+   ```
+   yourusername/blackjack-api:latest
+   ```
+4. Add environment variables for MongoDB & MySQL.
+5. Click **Create Web Service** 🚀
+
+---
+
+### Option 2 — CI/CD with GitHub Actions
+
+Workflow file:
+```
+.github/workflows/deploy-to-render.yml
+```
+
+#### 🔐 Required GitHub Secrets:
+| Name | Description |
+|------|--------------|
+| `DOCKERHUB_USERNAME` | Your Docker Hub username |
+| `DOCKERHUB_TOKEN` | Docker Hub access token |
+| `RENDER_SERVICE_ID` | Render service ID |
+| `RENDER_API_KEY` | Render API key |
+| *(Optional)* `GH_TOKEN` | GitHub Packages access token |
+
+#### ⚙️ How it works:
+1. Every `push` to `main` triggers the workflow.
+2. Builds and pushes the new Docker image.
+3. Notifies Render to redeploy the latest version automatically.
+
+---
+
+## 🧩 Project Structure (Simplified)
+
+```
+src/
+ ├── main/
+ │   ├── java/com/itacademy/blackjack
+ |   │   │   ├── BlackJackApplication.java  # Main Spring Boot App
+ │   │   ├── controller/        # REST Controllers
+ │   │   ├── service/           # Reactive Services
+ │   │   ├── repository/        # Mongo & MySQL Repos
+ │   │   ├── mapper/            # MapStruct Mappers
+ │   │   └── model/             # Entities & DTOs
+ |   |   ├── exception/         # Custom Exceptions & Handlers
+ |   |   |── config/            # App Configurations 
+ |   |   └── dto/              # Data Transfer Objects
+ │   └── resources/
+ │       └── application.yml    # Config
+ ├── test/                      # Unit & Integration Tests
+ └── Dockerfile
+```
+
+---
+
+## ❤️ Author
+
+**Aldo Santa María**  
+🌐 [GitHub Profile](https://github.com/asantamar87)
+
+---
+
+> “Reactive is not just about performance — it’s about designing systems that flow.” 🌊
